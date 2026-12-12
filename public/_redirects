@@ -1,0 +1,11 @@
+/home / 301
+/home/ / 301
+/category/* /:splat 301
+/tag/* /blog/ 301
+/feed / 301
+/feed/ / 301
+/comments/feed/ / 301
+/index.php/2023/12/10/exploring-bangalores-geography-and-nearby-locations /exploring-bangalores-geography-and-nearby-locations/ 301
+/index.php/2023/12/10/exploring-bangalores-geography-and-nearby-locations/ /exploring-bangalores-geography-and-nearby-locations/ 301
+/contact /contact-us/ 301
+/contact/ /contact-us/ 301

@@ -1,0 +1,14 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch / Temp
+*.log
+*.tmp
+*.bak
+__pycache__/
+
+# IDE & Editors
+.vscode/
+.idea/
