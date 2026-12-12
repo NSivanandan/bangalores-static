@@ -331,7 +331,7 @@ Bangalore Vibe
     width: 100%;
     height: 400px;
     margin-top: 20px;
-  }</style> <script src="https://cdn.jsdelivr.net/npm/chart.js" async></script> <div class="calculator">
+  }</style> <script src="/assets/js/chart.min.js"></script> <div class="calculator">
 <label for="propertyValue">Property Value (₹):</label>
 <input type="number" id="propertyValue" value="5000000">
 <label for="downPayment">Down Payment (%):</label>
@@ -355,7 +355,9 @@ totalBuyCost-=propertyValue_t;const resultElement=document.getElementById('resul
 updateChart(buyData,rentData)}
 function updateChart(buyData,rentData){const ctx=document.getElementById('comparisonChart').getContext('2d');if(chart){chart.destroy()}
 chart=new Chart(ctx,{type:'line',data:{labels:Array.from({length:buyData.length},(_,i)=>i),datasets:[{label:'Buy',data:buyData,borderColor:'rgb(75, 192, 192)',tension:0.1},{label:'Rent',data:rentData,borderColor:'rgb(255, 99, 132)',tension:0.1}]},options:{responsive:!0,scales:{y:{beginAtZero:!0,title:{display:!0,text:'Cost (₹)'}},x:{title:{display:!0,text:'Years'}}}}})}
-calculate()</script> <script defer src="/wp-content/litespeed/js/e70c23c5955c1454d015dd4fe7c393c7.js"></script><script defer src="/assets/js/static-search.js"></script>
+calculate()</script> <script defer src="/wp-content/themes/generatepress/assets/js/menu.min.js"></script>
+<script defer src="/wp-content/themes/generatepress/assets/js/back-to-top.min.js"></script>
+<script defer src="/wp-content/themes/generatepress/assets/dist/modal.js"></script>
 <div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-facebook"><a rel="nofollow noopener noreferrer"
 data-shared="sharing-facebook-386"
 class="share-facebook sd-button share-icon no-text"
@@ -479,7 +481,8 @@ document.body.addEventListener('click',function(event){if(!event.target){return}
 var el;if(matches(event.target,'a.share-linkedin')){el=event.target}else if(event.target.parentNode&&matches(event.target.parentNode,'a.share-linkedin')){el=event.target.parentNode}
 if(el){event.preventDefault();if(typeof windowOpen!=='undefined'){windowOpen.close()}
 windowOpen=window.open(el.getAttribute('href'),'wpcomlinkedin','menubar=1,resizable=1,width=580,height=450');return!1}})})()</script> <script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4453876229797223"
-     crossorigin="anonymous" async></script> <script defer src="/assets/js/static-search.js"></script>
+     crossorigin="anonymous" async></script> 
+<script defer src="/assets/js/static-search.js"></script>
 </body></html>
 <!-- Page optimized by LiteSpeed Cache @2025-05-18 16:32:19 -->
 

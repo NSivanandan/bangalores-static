@@ -46,8 +46,7 @@ header {
   background-image: linear-gradient(
       rgba(0, 0, 0, 0.5),
       rgba(0, 0, 0, 0.3)
-    ),
-    url('header-background.jpg');
+    );
   background-size: cover;
   background-position: center;
   text-align: center;
@@ -359,7 +358,9 @@ function generatePalette(baseColor,harmony){let palette=[baseColor];switch(harmo
 return palette}
 function updatePaletteDisplay(){paletteContainer.innerHTML='';colorCodesDiv.innerHTML='Color Codes:\n';currentPalette.forEach((color,index)=>{const hexColor=hslToHex(color.h,color.s,color.l);const swatch=document.createElement('div');swatch.className='color-swatch-wp';const colorPreview=document.createElement('div');colorPreview.className='color-preview-wp';colorPreview.style.backgroundColor=hexColor;const colorInfo=document.createElement('div');colorInfo.className='color-info-wp';const colorCode=document.createElement('span');colorCode.className='color-code-wp';colorCode.textContent=hexColor;colorInfo.appendChild(colorCode);swatch.appendChild(colorPreview);swatch.appendChild(colorInfo);swatch.addEventListener('click',()=>{navigator.clipboard.writeText(hexColor).then(()=>{alert(`Color code ${hexColor} copied to clipboard!`)})});paletteContainer.appendChild(swatch);colorCodesDiv.innerHTML+=`Color ${index + 1}: ${hexColor}\n`})}
 function generateNewPalette(){const baseColor=generateColor();const harmony=harmonySelect.value;currentPalette=generatePalette(baseColor,harmony);updatePaletteDisplay()}
-generateBtn.addEventListener('click',generateNewPalette);harmonySelect.addEventListener('change',generateNewPalette);generateNewPalette()})()</script> <script defer src="/wp-content/litespeed/js/755c1e10b637da4e05a228db2320688d.js"></script><script defer src="/assets/js/static-search.js"></script>
+generateBtn.addEventListener('click',generateNewPalette);harmonySelect.addEventListener('change',generateNewPalette);generateNewPalette()})()</script> <script defer src="/wp-content/themes/generatepress/assets/js/menu.min.js"></script>
+<script defer src="/wp-content/themes/generatepress/assets/js/back-to-top.min.js"></script>
+<script defer src="/wp-content/themes/generatepress/assets/dist/modal.js"></script>
 <div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-facebook"><a rel="nofollow noopener noreferrer"
 data-shared="sharing-facebook-378"
 class="share-facebook sd-button share-icon no-text"
@@ -473,7 +474,8 @@ document.body.addEventListener('click',function(event){if(!event.target){return}
 var el;if(matches(event.target,'a.share-linkedin')){el=event.target}else if(event.target.parentNode&&matches(event.target.parentNode,'a.share-linkedin')){el=event.target.parentNode}
 if(el){event.preventDefault();if(typeof windowOpen!=='undefined'){windowOpen.close()}
 windowOpen=window.open(el.getAttribute('href'),'wpcomlinkedin','menubar=1,resizable=1,width=580,height=450');return!1}})})()</script> <script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4453876229797223"
-     crossorigin="anonymous" async></script> <script defer src="/assets/js/static-search.js"></script>
+     crossorigin="anonymous" async></script> 
+<script defer src="/assets/js/static-search.js"></script>
 </body></html>
 <!-- Page optimized by LiteSpeed Cache @2025-06-20 14:04:28 -->
 

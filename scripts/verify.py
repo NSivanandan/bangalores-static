@@ -85,6 +85,7 @@ def main() -> int:
             ("placeholder_domain", "yourwebsite.com"),
             ("wp_login", "wp-login.php"),
             ("wp_email_sub", "wordpress.com/email-subscriptions"),
+            ("base_tag", "<base "),
         ]:
             if needle.lower() in txt.lower():
                 bad_patterns.append((rel, pat_name))

@@ -628,7 +628,7 @@ Bangalore Vibe
 </span></div></div></nav><div class="site grid-container container hfeed" id="page"><div class="site-content" id="content"><div class="content-area" id="primary"><main class="site-main" id="main"><article id="post-393" class="post-393 post type-post status-publish format-standard has-post-thumbnail hentry category-tools tag-bangalore-investment-calculator tag-investment-calculator" itemtype="https://schema.org/CreativeWork" itemscope><div class="inside-article"><div class="featured-image  page-header-image-single ">
 <img src="/wp-content/uploads/2024/07/Property-Investment-Calculator-bangalore.png" width="1024" height="1024" class="attachment-full size-full" alt="Property Investment Calculator bangalore" itemprop="image" decoding="async" fetchpriority="high" data-attachment-id="397" data-permalink="https://bangalores.in/property-investment-calculator-estimate-your-roi/property-investment-calculator-bangalore/#main" data-orig-file="https://bangalores.in/wp-content/uploads/2024/07/Property-Investment-Calculator-bangalore.png" data-orig-size="1024,1024" data-comments-opened="0" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="Property Investment Calculator bangalore" data-image-description="" data-image-caption="&lt;p&gt;Property Investment Calculator bangalore&lt;/p&gt;
 " data-medium-file="https://bangalores.in/wp-content/uploads/2024/07/Property-Investment-Calculator-bangalore-300x300.png" data-large-file="https://bangalores.in/wp-content/uploads/2024/07/Property-Investment-Calculator-bangalore.png" title="Property Investment Calculator - Estimate Your ROI 1"></div><header class="entry-header"><h1 class="entry-title" itemprop="headline">Property Investment Calculator &#8211; Estimate Your ROI</h1><div class="entry-meta">
-<span class="byline">by <span class="author vcard" itemprop="author" itemtype="https://schema.org/Person" itemscope><a class="url fn n" href="/author/bangalores-in/" title="View all posts by Sivanandan N" rel="author" itemprop="url"><span class="author-name" itemprop="name">Sivanandan N</span></a></span></span></div></header><div class="entry-content" itemprop="text"><base href="https://Bangalores.in" /><style>body {
+<span class="byline">by <span class="author vcard" itemprop="author" itemtype="https://schema.org/Person" itemscope><a class="url fn n" href="/author/bangalores-in/" title="View all posts by Sivanandan N" rel="author" itemprop="url"><span class="author-name" itemprop="name">Sivanandan N</span></a></span></span></div></header><div class="entry-content" itemprop="text"><style>body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: #333;
@@ -697,7 +697,7 @@ Bangalore Vibe
   .input-group span {
     margin-left: 10px;
     color: #7f8c8d;
-  }</style> <script src="https://cdn.jsdelivr.net/npm/chart.js" async></script> <div class="calculator">
+  }</style> <script src="/assets/js/chart.min.js"></script> <div class="calculator">
 <label for="propertyValue">Property Purchase Price (₹):</label>
 <input type="number" id="propertyValue" value="5000000">
 <label for="downPayment">Down Payment (%):</label><div class="input-group">
@@ -729,7 +729,9 @@ Bangalore Vibe
 const finalROI=roiData[roiData.length-1];const resultElement=document.getElementById('result');resultElement.innerHTML=`After ${loanTerm} years, your estimated ROI is ${finalROI.toFixed(2)}%.`;updateChart(roiData,cashFlowData,propertyValueData)}
 function updateChart(roiData,cashFlowData,propertyValueData){const ctx=document.getElementById('roiChart').getContext('2d');if(chart){chart.destroy()}
 chart=new Chart(ctx,{type:'line',data:{labels:Array.from({length:roiData.length},(_,i)=>i+1),datasets:[{label:'ROI (%)',data:roiData,borderColor:'rgb(75, 192, 192)',yAxisID:'y',},{label:'Annual Cash Flow (₹)',data:cashFlowData,borderColor:'rgb(255, 99, 132)',yAxisID:'y1',},{label:'Property Value (₹)',data:propertyValueData,borderColor:'rgb(54, 162, 235)',yAxisID:'y2',}]},options:{responsive:!0,interaction:{mode:'index',intersect:!1,},scales:{y:{type:'linear',display:!0,position:'left',title:{display:!0,text:'ROI (%)'}},y1:{type:'linear',display:!0,position:'right',title:{display:!0,text:'Annual Cash Flow (₹)'},grid:{drawOnChartArea:!1,},},y2:{type:'linear',display:!0,position:'right',title:{display:!0,text:'Property Value (₹)'},grid:{drawOnChartArea:!1,},},}}})}
-calculate()</script> <script defer src="/wp-content/litespeed/js/c60017855ad0837f6f4345c4af3572fb.js"></script><script defer src="/assets/js/static-search.js"></script>
+calculate()</script> <script defer src="/wp-content/themes/generatepress/assets/js/menu.min.js"></script>
+<script defer src="/wp-content/themes/generatepress/assets/js/back-to-top.min.js"></script>
+<script defer src="/wp-content/themes/generatepress/assets/dist/modal.js"></script>
 <div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-facebook"><a rel="nofollow noopener noreferrer"
 data-shared="sharing-facebook-393"
 class="share-facebook sd-button share-icon no-text"
@@ -842,7 +844,8 @@ document.body.addEventListener('click',function(event){if(!event.target){return}
 var el;if(matches(event.target,'a.share-linkedin')){el=event.target}else if(event.target.parentNode&&matches(event.target.parentNode,'a.share-linkedin')){el=event.target.parentNode}
 if(el){event.preventDefault();if(typeof windowOpen!=='undefined'){windowOpen.close()}
 windowOpen=window.open(el.getAttribute('href'),'wpcomlinkedin','menubar=1,resizable=1,width=580,height=450');return!1}})})()</script> <script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4453876229797223"
-     crossorigin="anonymous" async></script> <script defer src="/assets/js/static-search.js"></script>
+     crossorigin="anonymous" async></script> 
+<script defer src="/assets/js/static-search.js"></script>
 </body></html>
 <!-- Page optimized by LiteSpeed Cache @2025-07-17 20:38:01 -->
 
