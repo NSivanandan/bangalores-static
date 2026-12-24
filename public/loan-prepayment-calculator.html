@@ -1,0 +1,219 @@
+<!-- ==========================================================================
+     BANGALORE VIBE — Loan Prepayment Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+
+<style>
+@layer reset, tokens, base, layout, components, utilities;
+@layer tokens {
+  .bv-tool-scope {
+    --bg-canvas:#F4F6FA; --bg-surface:#FFFFFF; --bg-surface-2:#F7F9FC; --bg-stage:#EDF1F6;
+    --bg-track:rgba(15,23,42,.055); --slate:#0E1726; --slate-2:#162236;
+    --slate-line:rgba(255,255,255,.12); --slate-ink:#F8FAFC; --slate-muted:#94A3B8;
+    --ink:#0B1220; --ink-2:#334155; --muted:#475569;
+    --accent:#0A7E68; --accent-h:#066150; --accent-s:rgba(10,126,104,.09); --accent-b:rgba(10,126,104,.22);
+    --copper:#C84B1A; --copper-s:rgba(200,75,26,.09); --copper-b:rgba(200,75,26,.20);
+    --sky:#0369A1; --sky-s:rgba(3,105,161,.085); --sky-b:rgba(3,105,161,.20);
+    --ok-bg:rgba(16,185,129,.12); --ok-ink:#047857;
+    --err-bg:rgba(220,38,38,.08); --err-ink:#B91C1C;
+    --line:rgba(15,23,42,.08); --line-s:rgba(15,23,42,.14);
+    --sh-xs:0 1px 2px rgba(15,23,42,.04),0 4px 10px -4px rgba(15,23,42,.05);
+    --sh-card:0 1px 2px rgba(15,23,42,.03),0 10px 26px -10px rgba(15,23,42,.075),0 24px 48px -24px rgba(15,23,42,.06);
+    --sh-slate:0 26px 60px -18px rgba(11,18,32,.34),0 8px 20px -6px rgba(11,18,32,.18);
+    --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --f-sans:'Inter',system-ui,-apple-system,sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-lg:24px; --r-md:20px; --r-sm:14px; --r-xs:10px; --r-pill:999px;
+  }
+}
+@layer reset {
+  .bv-tool-scope, .bv-tool-scope *, .bv-tool-scope *::before, .bv-tool-scope *::after { box-sizing:border-box; margin:0; padding:0; }
+}
+@layer base {
+  .bv-tool-scope {
+    font-family:var(--f-sans); color:var(--ink-2); line-height:1.6;
+    background-color:var(--bg-canvas);
+    background-image:radial-gradient(55% 480px at 10% 0%,rgba(10,126,104,.09) 0%,transparent 70%),
+      radial-gradient(50% 440px at 90% 0%,rgba(200,75,26,.07) 0%,transparent 72%),
+      radial-gradient(45% 380px at 50% 200px,rgba(3,105,161,.06) 0%,transparent 75%);
+    background-repeat:no-repeat; position:relative;
+    padding:clamp(1rem,3.5vw,2.5rem) 1rem clamp(3rem,6vw,5.5rem); overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bv-tool-scope h1,.bv-tool-scope h2,.bv-tool-scope h3,.bv-tool-scope h4 { font-family:var(--f-display); color:var(--ink); letter-spacing:-.035em; line-height:1.18; }
+  .bv-tool-scope button,.bv-tool-scope input,.bv-tool-scope select,.bv-tool-scope textarea { font:inherit; }
+  .bv-tool-scope a { color:var(--accent); }
+}
+@layer layout {
+  .bv-wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:2rem; }
+  .bv-studio { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:980px){ .bv-studio { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.75rem; } }
+  .bv-stack { display:flex; flex-direction:column; gap:1.25rem; }
+  .bv-grid-2 { display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bv-grid-2 { grid-template-columns:1fr 1fr; } }
+  .bv-grid-3 { display:grid; grid-template-columns:1fr; gap:.85rem; }
+  @media (min-width:620px){ .bv-grid-3 { grid-template-columns:repeat(3,1fr); } }
+}
+@layer components {
+  .bv-hero { text-align:center; max-width:860px; margin:0 auto; }
+  .bv-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .95rem; background:var(--accent-s); border:1px solid var(--accent-b); color:var(--accent); border-radius:var(--r-pill); font-size:.78rem; font-weight:700; margin-bottom:1rem; }
+  .bv-hero h1 { font-size:clamp(1.9rem,4.2vw,3.1rem); font-weight:800; margin-bottom:.75rem; }
+  .bv-hero p { font-size:clamp(.95rem,1.7vw,1.075rem); color:var(--muted); max-width:700px; margin:0 auto; }
+  .bv-card { background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); padding:clamp(1.2rem,2.6vw,1.75rem); }
+  .bv-card-h { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); }
+  .bv-card-h h2 { font-size:1.12rem; font-weight:800; }
+  .bv-kicker { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700; }
+  .bv-field { display:flex; flex-direction:column; gap:.4rem; }
+  .bv-field label { font-size:.8125rem; font-weight:700; color:var(--ink); }
+  .bv-field small { color:var(--muted); font-size:.74rem; }
+  .bv-input,.bv-select,.bv-textarea { width:100%; padding:.68rem .85rem; border:1px solid var(--line-s); border-radius:var(--r-xs); background:var(--bg-surface-2); color:var(--ink); font-size:.94rem; transition:border-color .15s,box-shadow .15s; }
+  .bv-input:focus,.bv-select:focus,.bv-textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+  .bv-range { width:100%; accent-color:var(--accent); }
+  .bv-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .bv-chip { border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink-2); border-radius:var(--r-pill); padding:.4rem .85rem; font-size:.78rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .bv-chip:hover,.bv-chip.is-active { border-color:var(--accent); background:var(--accent-s); color:var(--accent); }
+  .bv-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink); padding:.65rem 1.1rem; border-radius:var(--r-xs); font-weight:700; font-size:.84rem; cursor:pointer; transition:.15s; }
+  .bv-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .bv-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bv-btn-primary:hover { background:var(--accent-h); color:#fff; }
+  .bv-btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .bv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.75rem; }
+  .bv-stat { background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.9rem 1rem; }
+  .bv-stat-label { font-size:.71rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  .bv-stat-value { font-family:var(--f-mono); font-size:1.35rem; font-weight:800; color:var(--ink); margin-top:.2rem; line-height:1.2; }
+  .bv-stat-sub { font-size:.74rem; color:var(--muted); margin-top:.25rem; }
+  .bv-panel { background:var(--slate); color:var(--slate-ink); border-radius:var(--r-lg); padding:clamp(1.2rem,2.6vw,1.75rem); box-shadow:var(--sh-slate); }
+  .bv-panel h2,.bv-panel h3 { color:#fff; }
+  .bv-panel .bv-kicker { color:var(--slate-muted); }
+  .bv-panel .bv-stat { background:rgba(255,255,255,.05); border-color:var(--slate-line); }
+  .bv-panel .bv-stat-label,.bv-panel .bv-stat-sub { color:var(--slate-muted); }
+  .bv-panel .bv-stat-value { color:#fff; }
+  .bv-panel .bv-note { background:rgba(255,255,255,.06); color:var(--slate-ink); border-color:var(--accent); }
+  .bv-note { border-left:3px solid var(--accent); background:var(--accent-s); color:var(--ink-2); padding:.75rem 1rem; border-radius:0 var(--r-xs) var(--r-xs) 0; font-size:.82rem; margin-top:1rem; }
+  .bv-warn { border-left-color:var(--copper); background:var(--copper-s); }
+  .bv-table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-sm); }
+  .bv-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .bv-table th,.bv-table td { padding:.6rem .75rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bv-table th:first-child,.bv-table td:first-child { text-align:left; }
+  .bv-table th { background:var(--bg-surface-2); font-weight:700; color:var(--ink); font-size:.74rem; }
+  .bv-table td { font-family:var(--f-mono); color:var(--ink-2); }
+  .bv-chart { width:100%; height:auto; display:block; margin-top:1rem; }
+  .bv-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+  .bv-list li { display:flex; gap:.65rem; align-items:flex-start; font-size:.86rem; }
+  .bv-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:0 0 8px; margin-top:.5rem; }
+  .bv-foot { margin-top:.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+  .bv-foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .bv-foot a:hover { text-decoration:underline; }
+  .bv-seg { display:inline-flex; background:var(--bg-stage); border-radius:var(--r-pill); padding:.25rem; gap:.2rem; }
+  .bv-seg button { border:0; background:transparent; padding:.4rem .85rem; border-radius:var(--r-pill); font-size:.78rem; font-weight:700; color:var(--muted); cursor:pointer; }
+  .bv-seg button.is-active { background:var(--bg-surface); color:var(--accent); box-shadow:var(--sh-xs); }
+  .bv-progress { height:8px; border-radius:99px; background:var(--bg-track); overflow:hidden; }
+  .bv-progress i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s; }
+  .bv-tag { display:inline-block; padding:.2rem .6rem; border-radius:var(--r-pill); font-size:.72rem; font-weight:700; background:var(--accent-s); color:var(--accent); }
+  .bv-tag-warn { background:var(--copper-s); color:var(--copper); }
+  .bv-tag-sky { background:var(--sky-s); color:var(--sky); }
+  .bv-check { display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .75rem; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--bg-surface-2); cursor:pointer; font-size:.84rem; }
+  .bv-check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+  .bv-check.is-done { background:var(--accent-s); border-color:var(--accent-b); }
+}
+@layer utilities {
+  .bv-tool-scope .bv-mono { font-family:var(--f-mono); }
+  .bv-tool-scope .bv-muted { color:var(--muted); }
+  .bv-tool-scope .bv-right { text-align:right; }
+  .bv-tool-scope .bv-center { text-align:center; }
+  .bv-tool-scope .bv-hide { display:none !important; }
+}
+@media print {
+  .bv-tool-scope { background:#fff !important; padding:0 !important; }
+  .bv-tool-scope .bv-btn-row,.bv-tool-scope .bv-presets,.bv-tool-scope .bv-no-print { display:none !important; }
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel { box-shadow:none !important; break-inside:avoid; }
+}
+</style>
+<div class="bv-tool-scope" id="bv-loan-prepayment-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128200; Save on Home Loan Interest &middot; Privacy-First</div>
+      <h1>Loan Prepayment Calculator</h1>
+      <p>See how an extra monthly payment or a lump-sum prepayment can cut years and lakhs off your Bengaluru home loan.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Existing loan details</h2><span class="bv-kicker">Step 1</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="preAmt">Outstanding principal (&#8377;)</label><input id="preAmt" class="bv-input" type="number" min="50000" step="50000" value="6000000"></div>
+          <div class="bv-field"><label for="preRate">Interest rate (p.a. %)</label><input id="preRate" class="bv-input" type="number" min="1" max="25" step="0.05" value="8.45"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="preYrs">Remaining tenure (years)</label><input id="preYrs" class="bv-input" type="number" min="1" max="30" value="20"></div>
+          <div class="bv-field"><label for="preExtra">Extra monthly prepayment (&#8377;)</label><input id="preExtra" class="bv-input" type="number" min="0" step="1000" value="10000"></div>
+        </div>
+        <div class="bv-field"><label for="preLump">One-time lump sum after 12 months (&#8377;)</label><input id="preLump" class="bv-input" type="number" min="0" step="10000" value="0"><small>Annual bonus / property sale proceeds can be used here</small></div>
+        <div class="bv-note">Most Indian banks allow part-prepayment without penalty on floating-rate home loans. Check your lender's terms before prepaying, and compare with potential investment returns.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Prepayment impact</h2><span class="bv-kicker">Live result</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Interest saved</div><div class="bv-stat-value" id="preSave" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Time saved</div><div class="bv-stat-value" id="preTime">0 mo</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">New payoff</div><div class="bv-stat-value" id="preNewYrs">0 yrs</div></div>
+          </div>
+          <div id="preChart"></div>
+          <div class="bv-note" id="preSummary"></div>
+        </section>
+        <section class="bv-card">
+          <div class="bv-card-h"><h2>Year-by-year comparison</h2></div>
+          <div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Year</th><th>Without prepay (balance)</th><th>With prepay (balance)</th><th>Extra paid</th></tr></thead><tbody id="preTable"></tbody></table></div>
+        </section>
+      </div>
+    </div>
+    <footer class="bv-foot">
+      <div>Privacy-first: calculations run in your browser &middot; Made for Bengaluru by <a href="https://bangalores.in/">Bangalore Vibe</a></div>
+      <div style="margin-top:.4rem">Explore: <a href="/bangalore-home-loan-emi-calculator/">Home Loan EMI</a> &middot; <a href="/bangalore-financial-goal-planner/">Financial Goal Planner</a></div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const fmtINR = n => '\u20B9' + Math.round(Number(n)||0).toLocaleString('en-IN');
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+    const f={amt:$('#preAmt'),rate:$('#preRate'),yrs:$('#preYrs'),extra:$('#preExtra'),lump:$('#preLump')};
+  function run(P,r,yrs,extra,lump){
+    const i=r/1200, n=yrs*12, E=i===0?P/n:P*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);
+    let bal=P, m=0, totalExtra=0, out=[];
+    while(bal>0.5 && m<600){
+      m++; const it=bal*i; let pay=E+extra+(m===12?lump:0); if(m===12 && lump>0) totalExtra+=lump;
+      let pr=pay-it; if(pr>bal){ pr=bal; pay=pr+it; }
+      totalExtra+=extra; bal=Math.max(0,bal-pr);
+      out.push({m,bal,it,pr,pay});
+    }
+    return {E,m,interest:out.reduce((s,x)=>s+x.it,0),extra:totalExtra,out};
+  }
+  function render(){
+    const P=Number(f.amt.value)||0, r=Number(f.rate.value)||0, yrs=Number(f.yrs.value)||1, extra=Number(f.extra.value)||0, lump=Number(f.lump.value)||0;
+    const base=run(P,r,yrs,0,0), fast=run(P,r,yrs,extra,lump);
+    const saved=Math.max(0,base.interest-fast.interest), months=Math.max(0,base.m-fast.m);
+    $('#preSave').textContent=fmtINR(saved);
+    $('#preTime').textContent=months>=12?(Math.floor(months/12)+' yr '+(months%12)+' mo'):(months+' mo');
+    $('#preNewYrs').textContent=(fast.m/12).toFixed(1)+' yrs';
+    $('#preSummary').innerHTML=`Base EMI <strong>${fmtINR(base.E)}</strong> &middot; You pay an extra <strong>${fmtINR(fast.extra)}</strong> across the loan, and save <strong>${fmtINR(saved)}</strong> in interest. Loan closes <strong>${months} months earlier</strong>.`;
+    const maxM=Math.max(base.m,fast.m), step=Math.max(1,Math.ceil(maxM/36)), ptsB=[],ptsF=[];
+    for(let k=0;k<=maxM;k+=step){ const b=base.out[k-1]?base.out[k-1].bal:P, q=fast.out[k-1]?fast.out[k-1].bal:P; ptsB.push(`${(k/maxM*460).toFixed(1)},${(130-b/P*110).toFixed(1)}`); ptsF.push(`${(k/maxM*460).toFixed(1)},${(130-q/P*110).toFixed(1)}`); }
+    $('#preChart').innerHTML=`<svg class="bv-chart" viewBox="0 0 500 165" role="img" aria-label="Loan balance with and without prepayment"><line x1="20" y1="130" x2="480" y2="130" stroke="rgba(255,255,255,.14)"/><polyline fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4" points="${ptsB.join(' ')}"/><polyline fill="none" stroke="#34D399" stroke-width="3" points="${ptsF.join(' ')}"/><text x="20" y="155" fill="#94A3B8" font-size="10">Start</text><text x="400" y="155" fill="#94A3B8" font-size="10">Payoff</text><rect x="20" y="8" width="10" height="10" rx="2" fill="#94A3B8"/><text x="36" y="17" fill="#F8FAFC" font-size="10">Original</text><rect x="120" y="8" width="10" height="10" rx="2" fill="#34D399"/><text x="136" y="17" fill="#F8FAFC" font-size="10">With prepayment</text></svg>`;
+    let rows=''; const until=Math.max(base.m,fast.m)/12;
+    for(let y=1;y<=Math.ceil(until);y++){ const b=base.out[Math.min(base.m,y*12)-1], q=fast.out[Math.min(fast.m,y*12)-1]; rows+=`<tr><td>Year ${y}</td><td>${fmtINR(b?b.bal:0)}</td><td>${fmtINR(q?q.bal:0)}</td><td>${fmtINR(y*extra*12+(y>=1?lump:0))}</td></tr>`; }
+    $('#preTable').innerHTML=rows;
+  }
+  Object.values(f).forEach(el=>el.addEventListener('input',render));
+  render();
+})();
+</script>

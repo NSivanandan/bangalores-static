@@ -1,0 +1,210 @@
+<!-- ==========================================================================
+     BANGALORE VIBE — Stress Level Calculator for Bengaluru
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+
+<style>
+@layer reset, tokens, base, layout, components, utilities;
+@layer tokens {
+  .bv-tool-scope {
+    --bg-canvas:#F4F6FA; --bg-surface:#FFFFFF; --bg-surface-2:#F7F9FC; --bg-stage:#EDF1F6;
+    --bg-track:rgba(15,23,42,.055); --slate:#0E1726; --slate-2:#162236;
+    --slate-line:rgba(255,255,255,.12); --slate-ink:#F8FAFC; --slate-muted:#94A3B8;
+    --ink:#0B1220; --ink-2:#334155; --muted:#475569;
+    --accent:#0A7E68; --accent-h:#066150; --accent-s:rgba(10,126,104,.09); --accent-b:rgba(10,126,104,.22);
+    --copper:#C84B1A; --copper-s:rgba(200,75,26,.09); --copper-b:rgba(200,75,26,.20);
+    --sky:#0369A1; --sky-s:rgba(3,105,161,.085); --sky-b:rgba(3,105,161,.20);
+    --ok-bg:rgba(16,185,129,.12); --ok-ink:#047857;
+    --err-bg:rgba(220,38,38,.08); --err-ink:#B91C1C;
+    --line:rgba(15,23,42,.08); --line-s:rgba(15,23,42,.14);
+    --sh-xs:0 1px 2px rgba(15,23,42,.04),0 4px 10px -4px rgba(15,23,42,.05);
+    --sh-card:0 1px 2px rgba(15,23,42,.03),0 10px 26px -10px rgba(15,23,42,.075),0 24px 48px -24px rgba(15,23,42,.06);
+    --sh-slate:0 26px 60px -18px rgba(11,18,32,.34),0 8px 20px -6px rgba(11,18,32,.18);
+    --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --f-sans:'Inter',system-ui,-apple-system,sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-lg:24px; --r-md:20px; --r-sm:14px; --r-xs:10px; --r-pill:999px;
+  }
+}
+@layer reset {
+  .bv-tool-scope, .bv-tool-scope *, .bv-tool-scope *::before, .bv-tool-scope *::after { box-sizing:border-box; margin:0; padding:0; }
+}
+@layer base {
+  .bv-tool-scope {
+    font-family:var(--f-sans); color:var(--ink-2); line-height:1.6;
+    background-color:var(--bg-canvas);
+    background-image:radial-gradient(55% 480px at 10% 0%,rgba(10,126,104,.09) 0%,transparent 70%),
+      radial-gradient(50% 440px at 90% 0%,rgba(200,75,26,.07) 0%,transparent 72%),
+      radial-gradient(45% 380px at 50% 200px,rgba(3,105,161,.06) 0%,transparent 75%);
+    background-repeat:no-repeat; position:relative;
+    padding:clamp(1rem,3.5vw,2.5rem) 1rem clamp(3rem,6vw,5.5rem); overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bv-tool-scope h1,.bv-tool-scope h2,.bv-tool-scope h3,.bv-tool-scope h4 { font-family:var(--f-display); color:var(--ink); letter-spacing:-.035em; line-height:1.18; }
+  .bv-tool-scope button,.bv-tool-scope input,.bv-tool-scope select,.bv-tool-scope textarea { font:inherit; }
+  .bv-tool-scope a { color:var(--accent); }
+}
+@layer layout {
+  .bv-wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:2rem; }
+  .bv-studio { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:980px){ .bv-studio { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.75rem; } }
+  .bv-stack { display:flex; flex-direction:column; gap:1.25rem; }
+  .bv-grid-2 { display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bv-grid-2 { grid-template-columns:1fr 1fr; } }
+  .bv-grid-3 { display:grid; grid-template-columns:1fr; gap:.85rem; }
+  @media (min-width:620px){ .bv-grid-3 { grid-template-columns:repeat(3,1fr); } }
+}
+@layer components {
+  .bv-hero { text-align:center; max-width:860px; margin:0 auto; }
+  .bv-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .95rem; background:var(--accent-s); border:1px solid var(--accent-b); color:var(--accent); border-radius:var(--r-pill); font-size:.78rem; font-weight:700; margin-bottom:1rem; }
+  .bv-hero h1 { font-size:clamp(1.9rem,4.2vw,3.1rem); font-weight:800; margin-bottom:.75rem; }
+  .bv-hero p { font-size:clamp(.95rem,1.7vw,1.075rem); color:var(--muted); max-width:700px; margin:0 auto; }
+  .bv-card { background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); padding:clamp(1.2rem,2.6vw,1.75rem); }
+  .bv-card-h { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); }
+  .bv-card-h h2 { font-size:1.12rem; font-weight:800; }
+  .bv-kicker { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700; }
+  .bv-field { display:flex; flex-direction:column; gap:.4rem; }
+  .bv-field label { font-size:.8125rem; font-weight:700; color:var(--ink); }
+  .bv-field small { color:var(--muted); font-size:.74rem; }
+  .bv-input,.bv-select,.bv-textarea { width:100%; padding:.68rem .85rem; border:1px solid var(--line-s); border-radius:var(--r-xs); background:var(--bg-surface-2); color:var(--ink); font-size:.94rem; transition:border-color .15s,box-shadow .15s; }
+  .bv-input:focus,.bv-select:focus,.bv-textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+  .bv-range { width:100%; accent-color:var(--accent); }
+  .bv-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .bv-chip { border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink-2); border-radius:var(--r-pill); padding:.4rem .85rem; font-size:.78rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .bv-chip:hover,.bv-chip.is-active { border-color:var(--accent); background:var(--accent-s); color:var(--accent); }
+  .bv-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink); padding:.65rem 1.1rem; border-radius:var(--r-xs); font-weight:700; font-size:.84rem; cursor:pointer; transition:.15s; }
+  .bv-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .bv-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bv-btn-primary:hover { background:var(--accent-h); color:#fff; }
+  .bv-btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .bv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.75rem; }
+  .bv-stat { background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.9rem 1rem; }
+  .bv-stat-label { font-size:.71rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  .bv-stat-value { font-family:var(--f-mono); font-size:1.35rem; font-weight:800; color:var(--ink); margin-top:.2rem; line-height:1.2; }
+  .bv-stat-sub { font-size:.74rem; color:var(--muted); margin-top:.25rem; }
+  .bv-panel { background:var(--slate); color:var(--slate-ink); border-radius:var(--r-lg); padding:clamp(1.2rem,2.6vw,1.75rem); box-shadow:var(--sh-slate); }
+  .bv-panel h2,.bv-panel h3 { color:#fff; }
+  .bv-panel .bv-kicker { color:var(--slate-muted); }
+  .bv-panel .bv-stat { background:rgba(255,255,255,.05); border-color:var(--slate-line); }
+  .bv-panel .bv-stat-label,.bv-panel .bv-stat-sub { color:var(--slate-muted); }
+  .bv-panel .bv-stat-value { color:#fff; }
+  .bv-panel .bv-note { background:rgba(255,255,255,.06); color:var(--slate-ink); border-color:var(--accent); }
+  .bv-note { border-left:3px solid var(--accent); background:var(--accent-s); color:var(--ink-2); padding:.75rem 1rem; border-radius:0 var(--r-xs) var(--r-xs) 0; font-size:.82rem; margin-top:1rem; }
+  .bv-warn { border-left-color:var(--copper); background:var(--copper-s); }
+  .bv-table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-sm); }
+  .bv-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .bv-table th,.bv-table td { padding:.6rem .75rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bv-table th:first-child,.bv-table td:first-child { text-align:left; }
+  .bv-table th { background:var(--bg-surface-2); font-weight:700; color:var(--ink); font-size:.74rem; }
+  .bv-table td { font-family:var(--f-mono); color:var(--ink-2); }
+  .bv-chart { width:100%; height:auto; display:block; margin-top:1rem; }
+  .bv-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+  .bv-list li { display:flex; gap:.65rem; align-items:flex-start; font-size:.86rem; }
+  .bv-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:0 0 8px; margin-top:.5rem; }
+  .bv-foot { margin-top:.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+  .bv-foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .bv-foot a:hover { text-decoration:underline; }
+  .bv-seg { display:inline-flex; background:var(--bg-stage); border-radius:var(--r-pill); padding:.25rem; gap:.2rem; }
+  .bv-seg button { border:0; background:transparent; padding:.4rem .85rem; border-radius:var(--r-pill); font-size:.78rem; font-weight:700; color:var(--muted); cursor:pointer; }
+  .bv-seg button.is-active { background:var(--bg-surface); color:var(--accent); box-shadow:var(--sh-xs); }
+  .bv-progress { height:8px; border-radius:99px; background:var(--bg-track); overflow:hidden; }
+  .bv-progress i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s; }
+  .bv-tag { display:inline-block; padding:.2rem .6rem; border-radius:var(--r-pill); font-size:.72rem; font-weight:700; background:var(--accent-s); color:var(--accent); }
+  .bv-tag-warn { background:var(--copper-s); color:var(--copper); }
+  .bv-tag-sky { background:var(--sky-s); color:var(--sky); }
+  .bv-check { display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .75rem; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--bg-surface-2); cursor:pointer; font-size:.84rem; }
+  .bv-check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+  .bv-check.is-done { background:var(--accent-s); border-color:var(--accent-b); }
+}
+@layer utilities {
+  .bv-tool-scope .bv-mono { font-family:var(--f-mono); }
+  .bv-tool-scope .bv-muted { color:var(--muted); }
+  .bv-tool-scope .bv-right { text-align:right; }
+  .bv-tool-scope .bv-center { text-align:center; }
+  .bv-tool-scope .bv-hide { display:none !important; }
+}
+@media print {
+  .bv-tool-scope { background:#fff !important; padding:0 !important; }
+  .bv-tool-scope .bv-btn-row,.bv-tool-scope .bv-presets,.bv-tool-scope .bv-no-print { display:none !important; }
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel { box-shadow:none !important; break-inside:avoid; }
+}
+</style>
+<div class="bv-tool-scope" id="bv-stress-level-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#129504; Bengaluru Work-Life Wellness &middot; Privacy-First</div>
+      <h1>Stress Level Calculator for Bengaluru</h1>
+      <p>Reflect on work pressure, finances, sleep and Bengaluru commute time to get a simple stress index and practical, local ways to reset.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Rate your recent two weeks</h2><span class="bv-kicker">0 = none &middot; 10 = intense</span></div>
+        <div id="stSliders" class="bv-stack"></div>
+        <div class="bv-grid-2" style="margin-top:.5rem">
+          <div class="bv-field"><label for="stSleep">Average sleep / night (hours)</label><input id="stSleep" class="bv-input" type="number" min="3" max="10" step="0.5" value="6.5"></div>
+          <div class="bv-field"><label for="stCommute">Daily Bengaluru commute (minutes)</label><input id="stCommute" class="bv-input" type="number" min="0" max="240" step="10" value="75"></div>
+        </div>
+        <div class="bv-note bv-warn">Educational self-reflection only, not a clinical diagnosis. If stress is affecting your health or sleep persistently, speak with a qualified doctor or counsellor.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Stress snapshot</h2><span class="bv-kicker" id="stTag">—</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Stress index</div><div class="bv-stat-value" id="stScore">0 / 100</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Biggest driver</div><div class="bv-stat-value" id="stTop" style="font-size:1rem">—</div></div>
+          </div>
+          <div id="stChart"></div>
+          <div class="bv-note" id="stTips"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Bengaluru de-stress ideas</h2></div><ul class="bv-list"><li><span class="bv-dot"></span><span>Try a morning walk at Cubbon Park or Lalbagh before ORR traffic builds.</span></li><li><span class="bv-dot"></span><span>Check <a href="/bangalore-metro-route-planning-2025/">Namma Metro route planning</a> to skip peak-hour signal jams.</span></li><li><span class="bv-dot"></span><span>Protect a screen-free wind-down hour — especially during monsoon gloom.</span></li></ul></section>
+      </div>
+    </div>
+    <footer class="bv-foot">
+      <div>Privacy-first: calculations run in your browser &middot; Made for Bengaluru by <a href="https://bangalores.in/">Bangalore Vibe</a></div>
+      <div style="margin-top:.4rem">Explore: <a href="/bangalore-metro-route-planning-2025/">Metro Route Planning</a> &middot; <a href="/ayurvedic-dosha-assessment/">Dosha Assessment</a></div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const fmtINR = n => '\u20B9' + Math.round(Number(n)||0).toLocaleString('en-IN');
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+    const factors=[['Work / study pressure','Deadlines, stand-ups, on-call'],['Financial concerns','Rent, EMIs, savings goals'],['Relationships','Family, partner, social load'],['Health &amp; energy','Sleep, fitness, diet'],['Time management','Commute, errands, screen time']];
+  const f={sleep:$('#stSleep'),commute:$('#stCommute')}; let vals=[5,4,3,3,4];
+  function renderSliders(){
+    $('#stSliders').innerHTML=factors.map((x,i)=>`<div class="bv-field"><label for="stf${i}">${x[0]} <span id="stv${i}" class="bv-mono">${vals[i]}/10</span></label><input id="stf${i}" class="bv-range st-in" data-i="${i}" type="range" min="0" max="10" step="1" value="${vals[i]}"><small>${x[1]}</small></div>`).join('');
+    $$('.st-in').forEach(el=>el.addEventListener('input',()=>{ vals[Number(el.dataset.i)]=Number(el.value); render(); }));
+  }
+  function render(){
+    factors.forEach((x,i)=>$('#stv'+i).textContent=vals[i]+'/10');
+    const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+    const sleep=clamp(Number(f.sleep.value)||7,3,10), commute=clamp(Number(f.commute.value)||0,0,240);
+    const score=clamp(Math.round(avg*6 + Math.max(0,8-sleep)*4 + commute/45),0,100);
+    $('#stScore').textContent=score+' / 100';
+    const tag=$('#stTag');
+    if(score<35){ tag.className='bv-tag'; tag.textContent='Low stress'; }
+    else if(score<65){ tag.className='bv-tag bv-tag-sky'; tag.textContent='Moderate stress'; }
+    else { tag.className='bv-tag bv-tag-warn'; tag.textContent='High stress'; }
+    const top=factors[vals.indexOf(Math.max(...vals))][0].replace('&amp;','&');
+    $('#stTop').textContent=top;
+    const cols=['#C84B1A','#0369A1','#8B5CF6','#0A7E68','#F59E0B'];
+    $('#stChart').innerHTML=`<svg class="bv-chart" viewBox="0 0 500 145" role="img" aria-label="Stress factor breakdown">${factors.map((x,i)=>{ const y=8+i*27, w=vals[i]/10*280; return `<text x="8" y="${y+13}" fill="#F8FAFC" font-size="10">${x[0].replace('&amp;','&')}</text><rect x="175" y="${y}" width="280" height="14" rx="4" fill="rgba(255,255,255,.07)"/><rect x="175" y="${y}" width="${w.toFixed(1)}" height="14" rx="4" fill="${cols[i]}"/><text x="465" y="${y+12}" fill="#94A3B8" font-size="10">${vals[i]}</text>`; }).join('')}</svg>`;
+    const tips=[];
+    if(sleep<7) tips.push(`Sleep is <strong>${sleep}h</strong> — aim for 7–8h; even 30 extra minutes helps.`);
+    if(commute>60) tips.push(`A <strong>${commute}-minute</strong> commute is a major hidden stressor; consider metro or hybrid days.`);
+    tips.push(`Your highest factor is <strong>${top}</strong>: pick one small boundary this week (a hard logout time, a no-meeting block or a 15-min walk).`);
+    $('#stTips').innerHTML='<strong>What to try:</strong> '+tips.join(' ');
+  }
+  Object.values(f).forEach(el=>el.addEventListener('input',render));
+  renderSliders(); render();
+})();
+</script>

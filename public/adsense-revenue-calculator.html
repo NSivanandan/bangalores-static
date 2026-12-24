@@ -1,0 +1,204 @@
+<!-- ==========================================================================
+     BANGALORE VIBE — AdSense Revenue Calculator (INR)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+
+<style>
+@layer reset, tokens, base, layout, components, utilities;
+@layer tokens {
+  .bv-tool-scope {
+    --bg-canvas:#F4F6FA; --bg-surface:#FFFFFF; --bg-surface-2:#F7F9FC; --bg-stage:#EDF1F6;
+    --bg-track:rgba(15,23,42,.055); --slate:#0E1726; --slate-2:#162236;
+    --slate-line:rgba(255,255,255,.12); --slate-ink:#F8FAFC; --slate-muted:#94A3B8;
+    --ink:#0B1220; --ink-2:#334155; --muted:#475569;
+    --accent:#0A7E68; --accent-h:#066150; --accent-s:rgba(10,126,104,.09); --accent-b:rgba(10,126,104,.22);
+    --copper:#C84B1A; --copper-s:rgba(200,75,26,.09); --copper-b:rgba(200,75,26,.20);
+    --sky:#0369A1; --sky-s:rgba(3,105,161,.085); --sky-b:rgba(3,105,161,.20);
+    --ok-bg:rgba(16,185,129,.12); --ok-ink:#047857;
+    --err-bg:rgba(220,38,38,.08); --err-ink:#B91C1C;
+    --line:rgba(15,23,42,.08); --line-s:rgba(15,23,42,.14);
+    --sh-xs:0 1px 2px rgba(15,23,42,.04),0 4px 10px -4px rgba(15,23,42,.05);
+    --sh-card:0 1px 2px rgba(15,23,42,.03),0 10px 26px -10px rgba(15,23,42,.075),0 24px 48px -24px rgba(15,23,42,.06);
+    --sh-slate:0 26px 60px -18px rgba(11,18,32,.34),0 8px 20px -6px rgba(11,18,32,.18);
+    --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --f-sans:'Inter',system-ui,-apple-system,sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-lg:24px; --r-md:20px; --r-sm:14px; --r-xs:10px; --r-pill:999px;
+  }
+}
+@layer reset {
+  .bv-tool-scope, .bv-tool-scope *, .bv-tool-scope *::before, .bv-tool-scope *::after { box-sizing:border-box; margin:0; padding:0; }
+}
+@layer base {
+  .bv-tool-scope {
+    font-family:var(--f-sans); color:var(--ink-2); line-height:1.6;
+    background-color:var(--bg-canvas);
+    background-image:radial-gradient(55% 480px at 10% 0%,rgba(10,126,104,.09) 0%,transparent 70%),
+      radial-gradient(50% 440px at 90% 0%,rgba(200,75,26,.07) 0%,transparent 72%),
+      radial-gradient(45% 380px at 50% 200px,rgba(3,105,161,.06) 0%,transparent 75%);
+    background-repeat:no-repeat; position:relative;
+    padding:clamp(1rem,3.5vw,2.5rem) 1rem clamp(3rem,6vw,5.5rem); overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bv-tool-scope h1,.bv-tool-scope h2,.bv-tool-scope h3,.bv-tool-scope h4 { font-family:var(--f-display); color:var(--ink); letter-spacing:-.035em; line-height:1.18; }
+  .bv-tool-scope button,.bv-tool-scope input,.bv-tool-scope select,.bv-tool-scope textarea { font:inherit; }
+  .bv-tool-scope a { color:var(--accent); }
+}
+@layer layout {
+  .bv-wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:2rem; }
+  .bv-studio { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:980px){ .bv-studio { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.75rem; } }
+  .bv-stack { display:flex; flex-direction:column; gap:1.25rem; }
+  .bv-grid-2 { display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bv-grid-2 { grid-template-columns:1fr 1fr; } }
+  .bv-grid-3 { display:grid; grid-template-columns:1fr; gap:.85rem; }
+  @media (min-width:620px){ .bv-grid-3 { grid-template-columns:repeat(3,1fr); } }
+}
+@layer components {
+  .bv-hero { text-align:center; max-width:860px; margin:0 auto; }
+  .bv-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .95rem; background:var(--accent-s); border:1px solid var(--accent-b); color:var(--accent); border-radius:var(--r-pill); font-size:.78rem; font-weight:700; margin-bottom:1rem; }
+  .bv-hero h1 { font-size:clamp(1.9rem,4.2vw,3.1rem); font-weight:800; margin-bottom:.75rem; }
+  .bv-hero p { font-size:clamp(.95rem,1.7vw,1.075rem); color:var(--muted); max-width:700px; margin:0 auto; }
+  .bv-card { background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); padding:clamp(1.2rem,2.6vw,1.75rem); }
+  .bv-card-h { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); }
+  .bv-card-h h2 { font-size:1.12rem; font-weight:800; }
+  .bv-kicker { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700; }
+  .bv-field { display:flex; flex-direction:column; gap:.4rem; }
+  .bv-field label { font-size:.8125rem; font-weight:700; color:var(--ink); }
+  .bv-field small { color:var(--muted); font-size:.74rem; }
+  .bv-input,.bv-select,.bv-textarea { width:100%; padding:.68rem .85rem; border:1px solid var(--line-s); border-radius:var(--r-xs); background:var(--bg-surface-2); color:var(--ink); font-size:.94rem; transition:border-color .15s,box-shadow .15s; }
+  .bv-input:focus,.bv-select:focus,.bv-textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+  .bv-range { width:100%; accent-color:var(--accent); }
+  .bv-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .bv-chip { border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink-2); border-radius:var(--r-pill); padding:.4rem .85rem; font-size:.78rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .bv-chip:hover,.bv-chip.is-active { border-color:var(--accent); background:var(--accent-s); color:var(--accent); }
+  .bv-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink); padding:.65rem 1.1rem; border-radius:var(--r-xs); font-weight:700; font-size:.84rem; cursor:pointer; transition:.15s; }
+  .bv-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .bv-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bv-btn-primary:hover { background:var(--accent-h); color:#fff; }
+  .bv-btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .bv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.75rem; }
+  .bv-stat { background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.9rem 1rem; }
+  .bv-stat-label { font-size:.71rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  .bv-stat-value { font-family:var(--f-mono); font-size:1.35rem; font-weight:800; color:var(--ink); margin-top:.2rem; line-height:1.2; }
+  .bv-stat-sub { font-size:.74rem; color:var(--muted); margin-top:.25rem; }
+  .bv-panel { background:var(--slate); color:var(--slate-ink); border-radius:var(--r-lg); padding:clamp(1.2rem,2.6vw,1.75rem); box-shadow:var(--sh-slate); }
+  .bv-panel h2,.bv-panel h3 { color:#fff; }
+  .bv-panel .bv-kicker { color:var(--slate-muted); }
+  .bv-panel .bv-stat { background:rgba(255,255,255,.05); border-color:var(--slate-line); }
+  .bv-panel .bv-stat-label,.bv-panel .bv-stat-sub { color:var(--slate-muted); }
+  .bv-panel .bv-stat-value { color:#fff; }
+  .bv-panel .bv-note { background:rgba(255,255,255,.06); color:var(--slate-ink); border-color:var(--accent); }
+  .bv-note { border-left:3px solid var(--accent); background:var(--accent-s); color:var(--ink-2); padding:.75rem 1rem; border-radius:0 var(--r-xs) var(--r-xs) 0; font-size:.82rem; margin-top:1rem; }
+  .bv-warn { border-left-color:var(--copper); background:var(--copper-s); }
+  .bv-table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-sm); }
+  .bv-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .bv-table th,.bv-table td { padding:.6rem .75rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bv-table th:first-child,.bv-table td:first-child { text-align:left; }
+  .bv-table th { background:var(--bg-surface-2); font-weight:700; color:var(--ink); font-size:.74rem; }
+  .bv-table td { font-family:var(--f-mono); color:var(--ink-2); }
+  .bv-chart { width:100%; height:auto; display:block; margin-top:1rem; }
+  .bv-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+  .bv-list li { display:flex; gap:.65rem; align-items:flex-start; font-size:.86rem; }
+  .bv-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:0 0 8px; margin-top:.5rem; }
+  .bv-foot { margin-top:.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+  .bv-foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .bv-foot a:hover { text-decoration:underline; }
+  .bv-seg { display:inline-flex; background:var(--bg-stage); border-radius:var(--r-pill); padding:.25rem; gap:.2rem; }
+  .bv-seg button { border:0; background:transparent; padding:.4rem .85rem; border-radius:var(--r-pill); font-size:.78rem; font-weight:700; color:var(--muted); cursor:pointer; }
+  .bv-seg button.is-active { background:var(--bg-surface); color:var(--accent); box-shadow:var(--sh-xs); }
+  .bv-progress { height:8px; border-radius:99px; background:var(--bg-track); overflow:hidden; }
+  .bv-progress i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s; }
+  .bv-tag { display:inline-block; padding:.2rem .6rem; border-radius:var(--r-pill); font-size:.72rem; font-weight:700; background:var(--accent-s); color:var(--accent); }
+  .bv-tag-warn { background:var(--copper-s); color:var(--copper); }
+  .bv-tag-sky { background:var(--sky-s); color:var(--sky); }
+  .bv-check { display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .75rem; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--bg-surface-2); cursor:pointer; font-size:.84rem; }
+  .bv-check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+  .bv-check.is-done { background:var(--accent-s); border-color:var(--accent-b); }
+}
+@layer utilities {
+  .bv-tool-scope .bv-mono { font-family:var(--f-mono); }
+  .bv-tool-scope .bv-muted { color:var(--muted); }
+  .bv-tool-scope .bv-right { text-align:right; }
+  .bv-tool-scope .bv-center { text-align:center; }
+  .bv-tool-scope .bv-hide { display:none !important; }
+}
+@media print {
+  .bv-tool-scope { background:#fff !important; padding:0 !important; }
+  .bv-tool-scope .bv-btn-row,.bv-tool-scope .bv-presets,.bv-tool-scope .bv-no-print { display:none !important; }
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel { box-shadow:none !important; break-inside:avoid; }
+}
+</style>
+<div class="bv-tool-scope" id="bv-adsense-revenue-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128176; For Bengaluru Bloggers &middot; Privacy-First</div>
+      <h1>AdSense Revenue Calculator (INR)</h1>
+      <p>Estimate monthly and annual AdSense earnings in rupees for a Bengaluru city blog, using pageviews, effective Page RPM, fill rate and viewability.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Traffic &amp; ad metrics</h2><span class="bv-kicker">INR estimates</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="adViews">Monthly pageviews</label><input id="adViews" class="bv-input" type="number" min="100" step="1000" value="100000"></div>
+          <div class="bv-field"><label for="adRpm">Page RPM (&#8377; per 1,000 views)</label><input id="adRpm" class="bv-input" type="number" min="1" max="2000" step="5" value="120"><small>India niche guides often see ₹40–₹180</small></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="adFill">Ad fill rate (%)</label><input id="adFill" class="bv-input" type="number" min="10" max="100" value="92"></div>
+          <div class="bv-field"><label for="adView">Viewability (%)</label><input id="adView" class="bv-input" type="number" min="10" max="100" value="78"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="adCtr">Page CTR (%)</label><input id="adCtr" class="bv-input" type="number" min="0" max="20" step="0.1" value="1.4"></div>
+          <div class="bv-field"><label for="adCpc">Average CPC (&#8377;)</label><input id="adCpc" class="bv-input" type="number" min="0" max="200" step="0.5" value="9"></div>
+        </div>
+        <div class="bv-field"><label for="adNiche">Content niche</label><select id="adNiche" class="bv-select"><option value="1">Bengaluru local guide / news (baseline)</option><option value="1.25">Real estate / property finance</option><option value="1.35">IT careers / salary / finance</option><option value="0.85">Lifestyle / quizzes / entertainment</option></select></div>
+        <div class="bv-note">Illustrative only. Actual AdSense earnings depend on advertiser demand, seasonality, device mix, ad placement and policy compliance. CTR &times; CPC is used only when Page RPM is set to 0.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Estimated earnings</h2><span class="bv-kicker">Per month</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Monthly revenue</div><div class="bv-stat-value" id="adMonth" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Annual run-rate</div><div class="bv-stat-value" id="adYear">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Effective RPM</div><div class="bv-stat-value" id="adEff">&#8377;0</div></div>
+          </div>
+          <div id="adChart"></div>
+          <div class="bv-note" id="adNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Traffic scenarios</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Monthly pageviews</th><th>Conservative</th><th>Base case</th><th>Optimised</th></tr></thead><tbody id="adTable"></tbody></table></div></section>
+      </div>
+    </div>
+    <footer class="bv-foot">
+      <div>Privacy-first: calculations run in your browser &middot; Made for Bengaluru by <a href="https://bangalores.in/">Bangalore Vibe</a></div>
+      <div style="margin-top:.4rem">Explore: <a href="/faq-schema-generator/">FAQ Schema Generator</a> &middot; <a href="/tools/">All Tools</a></div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const fmtINR = n => '\u20B9' + Math.round(Number(n)||0).toLocaleString('en-IN');
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+    const f={views:$('#adViews'),rpm:$('#adRpm'),fill:$('#adFill'),view:$('#adView'),ctr:$('#adCtr'),cpc:$('#adCpc'),niche:$('#adNiche')};
+  function baseRpm(){ return (Number(f.rpm.value)||0)>0 ? Number(f.rpm.value) : (Number(f.ctr.value)||0)*(Number(f.cpc.value)||0)*10; }
+  function calc(mult,views){ const eff=baseRpm()*clamp((Number(f.fill.value)||0)/100,0,1)*clamp((Number(f.view.value)||0)/100,0,1)*Number(f.niche.value)*mult; return {eff,rev:views/1000*eff}; }
+  function render(){
+    const V=Number(f.views.value)||0, b=calc(1,V);
+    $('#adMonth').textContent=fmtINR(b.rev); $('#adYear').textContent=fmtINR(b.rev*12); $('#adEff').textContent=fmtINR(b.eff);
+    $('#adNote').innerHTML=`At <strong>${V.toLocaleString('en-IN')}</strong> pageviews/month and an effective <strong>${fmtINR(b.eff)} RPM</strong>, a site earns roughly <strong>${fmtINR(b.rev)}/month</strong>. Growing to <strong>${(V*3).toLocaleString('en-IN')}</strong> views could reach <strong>${fmtINR(b.rev*3)}/month</strong>.`;
+    const bars=[['Conservative',calc(.75,V).rev],['Base case',b.rev],['2x traffic',calc(1,V*2).rev],['3x + optimisation',calc(1.2,V*3).rev]], max=Math.max(...bars.map(x=>x[1]),1);
+    $('#adChart').innerHTML=`<svg class="bv-chart" viewBox="0 0 500 165" role="img" aria-label="AdSense earnings scenarios">${bars.map((x,k)=>{ const w=x[1]/max*300, y=14+k*36; return `<text x="8" y="${y+13}" fill="#94A3B8" font-size="10">${x[0]}</text><rect x="130" y="${y}" width="${Math.max(2,w).toFixed(1)}" height="20" rx="5" fill="${k===1?'#34D399':'#0A7E68'}"/><text x="${Math.min(436,136+w).toFixed(1)}" y="${y+14}" fill="#F8FAFC" font-size="10">${fmtINR(x[1])}</text>`; }).join('')}</svg>`;
+    $('#adTable').innerHTML=[.25,.5,1,2,3].map(m=>`<tr><td>${(V*m).toLocaleString('en-IN')}</td><td>${fmtINR(calc(.75,V*m).rev)}</td><td>${fmtINR(calc(1,V*m).rev)}</td><td>${fmtINR(calc(1.2,V*m).rev)}</td></tr>`).join('');
+  }
+  Object.values(f).forEach(el=>el.addEventListener('input',render));
+  render();
+})();
+</script>

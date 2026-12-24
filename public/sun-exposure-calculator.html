@@ -1,0 +1,223 @@
+<!-- ==========================================================================
+     BANGALORE VIBE — Sun Exposure &amp; Vitamin D Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+
+<style>
+@layer reset, tokens, base, layout, components, utilities;
+@layer tokens {
+  .bv-tool-scope {
+    --bg-canvas:#F4F6FA; --bg-surface:#FFFFFF; --bg-surface-2:#F7F9FC; --bg-stage:#EDF1F6;
+    --bg-track:rgba(15,23,42,.055); --slate:#0E1726; --slate-2:#162236;
+    --slate-line:rgba(255,255,255,.12); --slate-ink:#F8FAFC; --slate-muted:#94A3B8;
+    --ink:#0B1220; --ink-2:#334155; --muted:#475569;
+    --accent:#0A7E68; --accent-h:#066150; --accent-s:rgba(10,126,104,.09); --accent-b:rgba(10,126,104,.22);
+    --copper:#C84B1A; --copper-s:rgba(200,75,26,.09); --copper-b:rgba(200,75,26,.20);
+    --sky:#0369A1; --sky-s:rgba(3,105,161,.085); --sky-b:rgba(3,105,161,.20);
+    --ok-bg:rgba(16,185,129,.12); --ok-ink:#047857;
+    --err-bg:rgba(220,38,38,.08); --err-ink:#B91C1C;
+    --line:rgba(15,23,42,.08); --line-s:rgba(15,23,42,.14);
+    --sh-xs:0 1px 2px rgba(15,23,42,.04),0 4px 10px -4px rgba(15,23,42,.05);
+    --sh-card:0 1px 2px rgba(15,23,42,.03),0 10px 26px -10px rgba(15,23,42,.075),0 24px 48px -24px rgba(15,23,42,.06);
+    --sh-slate:0 26px 60px -18px rgba(11,18,32,.34),0 8px 20px -6px rgba(11,18,32,.18);
+    --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --f-sans:'Inter',system-ui,-apple-system,sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-lg:24px; --r-md:20px; --r-sm:14px; --r-xs:10px; --r-pill:999px;
+  }
+}
+@layer reset {
+  .bv-tool-scope, .bv-tool-scope *, .bv-tool-scope *::before, .bv-tool-scope *::after { box-sizing:border-box; margin:0; padding:0; }
+}
+@layer base {
+  .bv-tool-scope {
+    font-family:var(--f-sans); color:var(--ink-2); line-height:1.6;
+    background-color:var(--bg-canvas);
+    background-image:radial-gradient(55% 480px at 10% 0%,rgba(10,126,104,.09) 0%,transparent 70%),
+      radial-gradient(50% 440px at 90% 0%,rgba(200,75,26,.07) 0%,transparent 72%),
+      radial-gradient(45% 380px at 50% 200px,rgba(3,105,161,.06) 0%,transparent 75%);
+    background-repeat:no-repeat; position:relative;
+    padding:clamp(1rem,3.5vw,2.5rem) 1rem clamp(3rem,6vw,5.5rem); overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bv-tool-scope h1,.bv-tool-scope h2,.bv-tool-scope h3,.bv-tool-scope h4 { font-family:var(--f-display); color:var(--ink); letter-spacing:-.035em; line-height:1.18; }
+  .bv-tool-scope button,.bv-tool-scope input,.bv-tool-scope select,.bv-tool-scope textarea { font:inherit; }
+  .bv-tool-scope a { color:var(--accent); }
+}
+@layer layout {
+  .bv-wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:2rem; }
+  .bv-studio { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:980px){ .bv-studio { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.75rem; } }
+  .bv-stack { display:flex; flex-direction:column; gap:1.25rem; }
+  .bv-grid-2 { display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bv-grid-2 { grid-template-columns:1fr 1fr; } }
+  .bv-grid-3 { display:grid; grid-template-columns:1fr; gap:.85rem; }
+  @media (min-width:620px){ .bv-grid-3 { grid-template-columns:repeat(3,1fr); } }
+}
+@layer components {
+  .bv-hero { text-align:center; max-width:860px; margin:0 auto; }
+  .bv-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .95rem; background:var(--accent-s); border:1px solid var(--accent-b); color:var(--accent); border-radius:var(--r-pill); font-size:.78rem; font-weight:700; margin-bottom:1rem; }
+  .bv-hero h1 { font-size:clamp(1.9rem,4.2vw,3.1rem); font-weight:800; margin-bottom:.75rem; }
+  .bv-hero p { font-size:clamp(.95rem,1.7vw,1.075rem); color:var(--muted); max-width:700px; margin:0 auto; }
+  .bv-card { background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); padding:clamp(1.2rem,2.6vw,1.75rem); }
+  .bv-card-h { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); }
+  .bv-card-h h2 { font-size:1.12rem; font-weight:800; }
+  .bv-kicker { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700; }
+  .bv-field { display:flex; flex-direction:column; gap:.4rem; }
+  .bv-field label { font-size:.8125rem; font-weight:700; color:var(--ink); }
+  .bv-field small { color:var(--muted); font-size:.74rem; }
+  .bv-input,.bv-select,.bv-textarea { width:100%; padding:.68rem .85rem; border:1px solid var(--line-s); border-radius:var(--r-xs); background:var(--bg-surface-2); color:var(--ink); font-size:.94rem; transition:border-color .15s,box-shadow .15s; }
+  .bv-input:focus,.bv-select:focus,.bv-textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+  .bv-range { width:100%; accent-color:var(--accent); }
+  .bv-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .bv-chip { border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink-2); border-radius:var(--r-pill); padding:.4rem .85rem; font-size:.78rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .bv-chip:hover,.bv-chip.is-active { border-color:var(--accent); background:var(--accent-s); color:var(--accent); }
+  .bv-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink); padding:.65rem 1.1rem; border-radius:var(--r-xs); font-weight:700; font-size:.84rem; cursor:pointer; transition:.15s; }
+  .bv-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .bv-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bv-btn-primary:hover { background:var(--accent-h); color:#fff; }
+  .bv-btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .bv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.75rem; }
+  .bv-stat { background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.9rem 1rem; }
+  .bv-stat-label { font-size:.71rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  .bv-stat-value { font-family:var(--f-mono); font-size:1.35rem; font-weight:800; color:var(--ink); margin-top:.2rem; line-height:1.2; }
+  .bv-stat-sub { font-size:.74rem; color:var(--muted); margin-top:.25rem; }
+  .bv-panel { background:var(--slate); color:var(--slate-ink); border-radius:var(--r-lg); padding:clamp(1.2rem,2.6vw,1.75rem); box-shadow:var(--sh-slate); }
+  .bv-panel h2,.bv-panel h3 { color:#fff; }
+  .bv-panel .bv-kicker { color:var(--slate-muted); }
+  .bv-panel .bv-stat { background:rgba(255,255,255,.05); border-color:var(--slate-line); }
+  .bv-panel .bv-stat-label,.bv-panel .bv-stat-sub { color:var(--slate-muted); }
+  .bv-panel .bv-stat-value { color:#fff; }
+  .bv-panel .bv-note { background:rgba(255,255,255,.06); color:var(--slate-ink); border-color:var(--accent); }
+  .bv-note { border-left:3px solid var(--accent); background:var(--accent-s); color:var(--ink-2); padding:.75rem 1rem; border-radius:0 var(--r-xs) var(--r-xs) 0; font-size:.82rem; margin-top:1rem; }
+  .bv-warn { border-left-color:var(--copper); background:var(--copper-s); }
+  .bv-table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-sm); }
+  .bv-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .bv-table th,.bv-table td { padding:.6rem .75rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bv-table th:first-child,.bv-table td:first-child { text-align:left; }
+  .bv-table th { background:var(--bg-surface-2); font-weight:700; color:var(--ink); font-size:.74rem; }
+  .bv-table td { font-family:var(--f-mono); color:var(--ink-2); }
+  .bv-chart { width:100%; height:auto; display:block; margin-top:1rem; }
+  .bv-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+  .bv-list li { display:flex; gap:.65rem; align-items:flex-start; font-size:.86rem; }
+  .bv-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:0 0 8px; margin-top:.5rem; }
+  .bv-foot { margin-top:.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+  .bv-foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .bv-foot a:hover { text-decoration:underline; }
+  .bv-seg { display:inline-flex; background:var(--bg-stage); border-radius:var(--r-pill); padding:.25rem; gap:.2rem; }
+  .bv-seg button { border:0; background:transparent; padding:.4rem .85rem; border-radius:var(--r-pill); font-size:.78rem; font-weight:700; color:var(--muted); cursor:pointer; }
+  .bv-seg button.is-active { background:var(--bg-surface); color:var(--accent); box-shadow:var(--sh-xs); }
+  .bv-progress { height:8px; border-radius:99px; background:var(--bg-track); overflow:hidden; }
+  .bv-progress i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s; }
+  .bv-tag { display:inline-block; padding:.2rem .6rem; border-radius:var(--r-pill); font-size:.72rem; font-weight:700; background:var(--accent-s); color:var(--accent); }
+  .bv-tag-warn { background:var(--copper-s); color:var(--copper); }
+  .bv-tag-sky { background:var(--sky-s); color:var(--sky); }
+  .bv-check { display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .75rem; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--bg-surface-2); cursor:pointer; font-size:.84rem; }
+  .bv-check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+  .bv-check.is-done { background:var(--accent-s); border-color:var(--accent-b); }
+}
+@layer utilities {
+  .bv-tool-scope .bv-mono { font-family:var(--f-mono); }
+  .bv-tool-scope .bv-muted { color:var(--muted); }
+  .bv-tool-scope .bv-right { text-align:right; }
+  .bv-tool-scope .bv-center { text-align:center; }
+  .bv-tool-scope .bv-hide { display:none !important; }
+}
+@media print {
+  .bv-tool-scope { background:#fff !important; padding:0 !important; }
+  .bv-tool-scope .bv-btn-row,.bv-tool-scope .bv-presets,.bv-tool-scope .bv-no-print { display:none !important; }
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel { box-shadow:none !important; break-inside:avoid; }
+}
+</style>
+<div class="bv-tool-scope" id="bv-sun-exposure-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9728; Bengaluru Sun &amp; Vitamin D &middot; Privacy-First</div>
+      <h1>Sun Exposure &amp; Vitamin D Calculator</h1>
+      <p>Estimate Bengaluru UV index, safe sunburn time and a sensible vitamin-D exposure window by time of day, season, skin type and cloud cover.</p>
+    </header>
+    <div class="bv-presets" id="sunPresets">
+      <button type="button" class="bv-chip is-active" data-p="blr">Bengaluru &middot; 12.97&#176;N</button>
+      <button type="button" class="bv-chip" data-p="mysuru">Mysuru &middot; 12.30&#176;N</button>
+      <button type="button" class="bv-chip" data-p="nandi">Nandi Hills &middot; 13.37&#176;N</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Sun &amp; skin inputs</h2><span class="bv-kicker">Educational estimate</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sunLat">Latitude (&#176;N)</label><input id="sunLat" class="bv-input" type="number" min="-60" max="60" step="0.01" value="12.97"></div>
+          <div class="bv-field"><label for="sunMonth">Month</label><select id="sunMonth" class="bv-select"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June (monsoon)</option><option value="7">July (monsoon)</option><option value="8">August (monsoon)</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12" selected>December</option></select></div>
+        </div>
+        <div class="bv-field"><label for="sunTime">Time of day (IST): <span id="sunTimeOut" class="bv-mono">09:00</span></label><input id="sunTime" class="bv-range" type="range" min="6" max="18" step="0.25" value="9"></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sunSkin">Fitzpatrick skin type</label><select id="sunSkin" class="bv-select"><option value="1">I - very fair, always burns</option><option value="1.5">II - fair, burns easily</option><option value="2.5">III - medium, sometimes burns</option><option value="3.5" selected>IV - olive / warm brown (common in Bengaluru)</option><option value="5">V - brown, rarely burns</option><option value="7">VI - deep brown, very rarely burns</option></select></div>
+          <div class="bv-field"><label for="sunCloud">Cloud cover (%)</label><input id="sunCloud" class="bv-range" type="range" min="0" max="100" step="5" value="20"><span id="sunCloudOut" class="bv-mono">20%</span></div>
+        </div>
+        <div class="bv-note bv-warn">UV and vitamin-D times are rough educational estimates, not medical advice. Bengaluru sits close to the equator, so UV can be strong year-round even under light cloud; use sunscreen for longer exposure.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Sunlight snapshot</h2><span class="bv-kicker" id="sunTag">Moderate</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Estimated UV index</div><div class="bv-stat-value" id="sunUvi">0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Approx. burn time</div><div class="bv-stat-value" id="sunBurn">—</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Vitamin D window</div><div class="bv-stat-value" id="sunVitD" style="color:#34D399">—</div></div>
+          </div>
+          <div id="sunChart"></div>
+          <div class="bv-note" id="sunNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>How to read this</h2></div><ul class="bv-list"><li><span class="bv-dot"></span><span><strong>UV 0–2 low, 3–5 moderate, 6–7 high, 8+ very high.</strong> Bengaluru's late-morning sun in Dec–Mar often reaches high UV.</span></li><li><span class="bv-dot"></span><span>Short, regular morning sun on arms/legs is a common vitamin D habit — avoid midday burns.</span></li><li><span class="bv-dot"></span><span><a href="/bangalore-beats-the-heat-with-water-wise-moves-everyone-can-make/">Beat Bengaluru's heat</a> with water-wise habits.</span></li></ul></section>
+      </div>
+    </div>
+    <footer class="bv-foot">
+      <div>Privacy-first: calculations run in your browser &middot; Made for Bengaluru by <a href="https://bangalores.in/">Bangalore Vibe</a></div>
+      <div style="margin-top:.4rem">Explore: <a href="/bangalore-beats-the-heat-with-water-wise-moves-everyone-can-make/">Beating the Heat</a> &middot; <a href="/seasons-of-serenity-choosing-the-best-time-for-your-nandi-hills-escape/">Nandi Hills Guide</a></div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const fmtINR = n => '\u20B9' + Math.round(Number(n)||0).toLocaleString('en-IN');
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+    const f={lat:$('#sunLat'),month:$('#sunMonth'),time:$('#sunTime'),skin:$('#sunSkin'),cloud:$('#sunCloud')};
+  const uvAt=(t)=>{
+    const lat=Number(f.lat.value)*Math.PI/180, N=Number(f.month.value)*30+15, dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+N)/365);
+    const solar=t+(4*(77.59-82.5))/60, H=(solar-12)*15*Math.PI/180;
+    const sinA=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H);
+    if(sinA<=0) return 0;
+    const cloud=1-0.6*(Number(f.cloud.value)||0)/100;
+    return clamp(Math.pow(sinA,1.35)*12*cloud,0,12);
+  };
+  function fmtMin(m){ if(!isFinite(m)||m<=0) return '—'; return m>=60?Math.floor(m/60)+'h '+Math.round(m%60)+'m':Math.round(m)+' min'; }
+  function render(){
+    const t=Number(f.time.value), h=Math.floor(t), m=Math.round((t-h)*60);
+    $('#sunTimeOut').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+    $('#sunCloudOut').textContent=f.cloud.value+'%';
+    const u=uvAt(t), sf=Number(f.skin.value), med=Math.min(240,180/sf/Math.max(.35,u));
+    const vitD=med*.25;
+    $('#sunUvi').textContent=u.toFixed(1);
+    $('#sunBurn').textContent=u<.3?'No meaningful UV':fmtMin(med);
+    $('#sunVitD').textContent=u<.3?'—':fmtMin(vitD);
+    const tag=$('#sunTag'); tag.className='bv-tag '+(u>=6?'bv-tag-warn':(u>=3?'bv-tag-sky':''));
+    tag.textContent=u<3?'Low UV':(u<6?'Moderate UV':(u<8?'High UV':'Very high UV'));
+    const pts=[]; for(let x=6;x<=18;x+=.25) pts.push(`${(20+(x-6)/12*440).toFixed(1)},${(140-Math.min(uvAt(x),12)/12*115).toFixed(1)}`);
+    const markX=(20+(t-6)/12*440).toFixed(1), markY=(140-Math.min(u,12)/12*115).toFixed(1);
+    $('#sunChart').innerHTML=`<svg class="bv-chart" viewBox="0 0 500 175" role="img" aria-label="Estimated UV index across the Bengaluru day"><line x1="20" y1="140" x2="460" y2="140" stroke="rgba(255,255,255,.14)"/><polyline fill="none" stroke="#F59E0B" stroke-width="3" points="${pts.join(' ')}"/><line x1="${markX}" y1="20" x2="${markX}" y2="140" stroke="#34D399" stroke-dasharray="4 4"/><circle cx="${markX}" cy="${markY}" r="5" fill="#34D399"/><text x="20" y="160" fill="#94A3B8" font-size="10">06:00</text><text x="215" y="160" fill="#94A3B8" font-size="10">12:00</text><text x="420" y="160" fill="#94A3B8" font-size="10">18:00 IST</text></svg>`;
+    $('#sunNote').innerHTML=u<.3
+      ? 'Sun is below the horizon or too weak at this hour.'
+      : `At <strong>${$('#sunTimeOut').textContent} IST</strong>, roughly <strong>${fmtMin(vitD)}</strong> of gentle exposure gives a modest vitamin-D-oriented window without approaching sunburn (<strong>${fmtMin(med)}</strong>). Cloud cover reduces UV but not completely.`;
+  }
+  $$('#sunPresets .bv-chip').forEach(b=>b.addEventListener('click',()=>{ const p={blr:12.97,mysuru:12.30,nandi:13.37}[b.dataset.p]; $$('#sunPresets .bv-chip').forEach(x=>x.classList.remove('is-active')); b.classList.add('is-active'); f.lat.value=p; render(); }));
+  Object.values(f).forEach(el=>el.addEventListener('input',render));
+  render();
+})();
+</script>

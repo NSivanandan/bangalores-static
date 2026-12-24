@@ -1,0 +1,230 @@
+<!-- ==========================================================================
+     BANGALORE VIBE — Google Business Profile Checklist for Bengaluru
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+
+<style>
+@layer reset, tokens, base, layout, components, utilities;
+@layer tokens {
+  .bv-tool-scope {
+    --bg-canvas:#F4F6FA; --bg-surface:#FFFFFF; --bg-surface-2:#F7F9FC; --bg-stage:#EDF1F6;
+    --bg-track:rgba(15,23,42,.055); --slate:#0E1726; --slate-2:#162236;
+    --slate-line:rgba(255,255,255,.12); --slate-ink:#F8FAFC; --slate-muted:#94A3B8;
+    --ink:#0B1220; --ink-2:#334155; --muted:#475569;
+    --accent:#0A7E68; --accent-h:#066150; --accent-s:rgba(10,126,104,.09); --accent-b:rgba(10,126,104,.22);
+    --copper:#C84B1A; --copper-s:rgba(200,75,26,.09); --copper-b:rgba(200,75,26,.20);
+    --sky:#0369A1; --sky-s:rgba(3,105,161,.085); --sky-b:rgba(3,105,161,.20);
+    --ok-bg:rgba(16,185,129,.12); --ok-ink:#047857;
+    --err-bg:rgba(220,38,38,.08); --err-ink:#B91C1C;
+    --line:rgba(15,23,42,.08); --line-s:rgba(15,23,42,.14);
+    --sh-xs:0 1px 2px rgba(15,23,42,.04),0 4px 10px -4px rgba(15,23,42,.05);
+    --sh-card:0 1px 2px rgba(15,23,42,.03),0 10px 26px -10px rgba(15,23,42,.075),0 24px 48px -24px rgba(15,23,42,.06);
+    --sh-slate:0 26px 60px -18px rgba(11,18,32,.34),0 8px 20px -6px rgba(11,18,32,.18);
+    --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --f-sans:'Inter',system-ui,-apple-system,sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-lg:24px; --r-md:20px; --r-sm:14px; --r-xs:10px; --r-pill:999px;
+  }
+}
+@layer reset {
+  .bv-tool-scope, .bv-tool-scope *, .bv-tool-scope *::before, .bv-tool-scope *::after { box-sizing:border-box; margin:0; padding:0; }
+}
+@layer base {
+  .bv-tool-scope {
+    font-family:var(--f-sans); color:var(--ink-2); line-height:1.6;
+    background-color:var(--bg-canvas);
+    background-image:radial-gradient(55% 480px at 10% 0%,rgba(10,126,104,.09) 0%,transparent 70%),
+      radial-gradient(50% 440px at 90% 0%,rgba(200,75,26,.07) 0%,transparent 72%),
+      radial-gradient(45% 380px at 50% 200px,rgba(3,105,161,.06) 0%,transparent 75%);
+    background-repeat:no-repeat; position:relative;
+    padding:clamp(1rem,3.5vw,2.5rem) 1rem clamp(3rem,6vw,5.5rem); overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bv-tool-scope h1,.bv-tool-scope h2,.bv-tool-scope h3,.bv-tool-scope h4 { font-family:var(--f-display); color:var(--ink); letter-spacing:-.035em; line-height:1.18; }
+  .bv-tool-scope button,.bv-tool-scope input,.bv-tool-scope select,.bv-tool-scope textarea { font:inherit; }
+  .bv-tool-scope a { color:var(--accent); }
+}
+@layer layout {
+  .bv-wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:2rem; }
+  .bv-studio { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
+  @media (min-width:980px){ .bv-studio { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.75rem; } }
+  .bv-stack { display:flex; flex-direction:column; gap:1.25rem; }
+  .bv-grid-2 { display:grid; grid-template-columns:1fr; gap:1rem; }
+  @media (min-width:560px){ .bv-grid-2 { grid-template-columns:1fr 1fr; } }
+  .bv-grid-3 { display:grid; grid-template-columns:1fr; gap:.85rem; }
+  @media (min-width:620px){ .bv-grid-3 { grid-template-columns:repeat(3,1fr); } }
+}
+@layer components {
+  .bv-hero { text-align:center; max-width:860px; margin:0 auto; }
+  .bv-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .95rem; background:var(--accent-s); border:1px solid var(--accent-b); color:var(--accent); border-radius:var(--r-pill); font-size:.78rem; font-weight:700; margin-bottom:1rem; }
+  .bv-hero h1 { font-size:clamp(1.9rem,4.2vw,3.1rem); font-weight:800; margin-bottom:.75rem; }
+  .bv-hero p { font-size:clamp(.95rem,1.7vw,1.075rem); color:var(--muted); max-width:700px; margin:0 auto; }
+  .bv-card { background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); padding:clamp(1.2rem,2.6vw,1.75rem); }
+  .bv-card-h { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); }
+  .bv-card-h h2 { font-size:1.12rem; font-weight:800; }
+  .bv-kicker { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700; }
+  .bv-field { display:flex; flex-direction:column; gap:.4rem; }
+  .bv-field label { font-size:.8125rem; font-weight:700; color:var(--ink); }
+  .bv-field small { color:var(--muted); font-size:.74rem; }
+  .bv-input,.bv-select,.bv-textarea { width:100%; padding:.68rem .85rem; border:1px solid var(--line-s); border-radius:var(--r-xs); background:var(--bg-surface-2); color:var(--ink); font-size:.94rem; transition:border-color .15s,box-shadow .15s; }
+  .bv-input:focus,.bv-select:focus,.bv-textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+  .bv-range { width:100%; accent-color:var(--accent); }
+  .bv-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .bv-chip { border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink-2); border-radius:var(--r-pill); padding:.4rem .85rem; font-size:.78rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .bv-chip:hover,.bv-chip.is-active { border-color:var(--accent); background:var(--accent-s); color:var(--accent); }
+  .bv-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink); padding:.65rem 1.1rem; border-radius:var(--r-xs); font-weight:700; font-size:.84rem; cursor:pointer; transition:.15s; }
+  .bv-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .bv-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bv-btn-primary:hover { background:var(--accent-h); color:#fff; }
+  .bv-btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .bv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.75rem; }
+  .bv-stat { background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.9rem 1rem; }
+  .bv-stat-label { font-size:.71rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  .bv-stat-value { font-family:var(--f-mono); font-size:1.35rem; font-weight:800; color:var(--ink); margin-top:.2rem; line-height:1.2; }
+  .bv-stat-sub { font-size:.74rem; color:var(--muted); margin-top:.25rem; }
+  .bv-panel { background:var(--slate); color:var(--slate-ink); border-radius:var(--r-lg); padding:clamp(1.2rem,2.6vw,1.75rem); box-shadow:var(--sh-slate); }
+  .bv-panel h2,.bv-panel h3 { color:#fff; }
+  .bv-panel .bv-kicker { color:var(--slate-muted); }
+  .bv-panel .bv-stat { background:rgba(255,255,255,.05); border-color:var(--slate-line); }
+  .bv-panel .bv-stat-label,.bv-panel .bv-stat-sub { color:var(--slate-muted); }
+  .bv-panel .bv-stat-value { color:#fff; }
+  .bv-panel .bv-note { background:rgba(255,255,255,.06); color:var(--slate-ink); border-color:var(--accent); }
+  .bv-note { border-left:3px solid var(--accent); background:var(--accent-s); color:var(--ink-2); padding:.75rem 1rem; border-radius:0 var(--r-xs) var(--r-xs) 0; font-size:.82rem; margin-top:1rem; }
+  .bv-warn { border-left-color:var(--copper); background:var(--copper-s); }
+  .bv-table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-sm); }
+  .bv-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .bv-table th,.bv-table td { padding:.6rem .75rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bv-table th:first-child,.bv-table td:first-child { text-align:left; }
+  .bv-table th { background:var(--bg-surface-2); font-weight:700; color:var(--ink); font-size:.74rem; }
+  .bv-table td { font-family:var(--f-mono); color:var(--ink-2); }
+  .bv-chart { width:100%; height:auto; display:block; margin-top:1rem; }
+  .bv-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+  .bv-list li { display:flex; gap:.65rem; align-items:flex-start; font-size:.86rem; }
+  .bv-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:0 0 8px; margin-top:.5rem; }
+  .bv-foot { margin-top:.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+  .bv-foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .bv-foot a:hover { text-decoration:underline; }
+  .bv-seg { display:inline-flex; background:var(--bg-stage); border-radius:var(--r-pill); padding:.25rem; gap:.2rem; }
+  .bv-seg button { border:0; background:transparent; padding:.4rem .85rem; border-radius:var(--r-pill); font-size:.78rem; font-weight:700; color:var(--muted); cursor:pointer; }
+  .bv-seg button.is-active { background:var(--bg-surface); color:var(--accent); box-shadow:var(--sh-xs); }
+  .bv-progress { height:8px; border-radius:99px; background:var(--bg-track); overflow:hidden; }
+  .bv-progress i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s; }
+  .bv-tag { display:inline-block; padding:.2rem .6rem; border-radius:var(--r-pill); font-size:.72rem; font-weight:700; background:var(--accent-s); color:var(--accent); }
+  .bv-tag-warn { background:var(--copper-s); color:var(--copper); }
+  .bv-tag-sky { background:var(--sky-s); color:var(--sky); }
+  .bv-check { display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .75rem; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--bg-surface-2); cursor:pointer; font-size:.84rem; }
+  .bv-check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+  .bv-check.is-done { background:var(--accent-s); border-color:var(--accent-b); }
+}
+@layer utilities {
+  .bv-tool-scope .bv-mono { font-family:var(--f-mono); }
+  .bv-tool-scope .bv-muted { color:var(--muted); }
+  .bv-tool-scope .bv-right { text-align:right; }
+  .bv-tool-scope .bv-center { text-align:center; }
+  .bv-tool-scope .bv-hide { display:none !important; }
+}
+@media print {
+  .bv-tool-scope { background:#fff !important; padding:0 !important; }
+  .bv-tool-scope .bv-btn-row,.bv-tool-scope .bv-presets,.bv-tool-scope .bv-no-print { display:none !important; }
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel { box-shadow:none !important; break-inside:avoid; }
+}
+</style>
+<div class="bv-tool-scope" id="bv-google-business-profile-checklist">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128205; Bengaluru Local SEO &middot; Saves Locally</div>
+      <h1>Google Business Profile Checklist for Bengaluru</h1>
+      <p>An interactive, neighbourhood-ready Local SEO checklist to help Bengaluru shops, cafes and services rank higher in Google Maps and "near me" searches.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card">
+        <div class="bv-card-h"><h2>Bengaluru Local SEO Score</h2><span class="bv-kicker" id="gmbPct">0% complete</span></div>
+        <div class="bv-stats">
+          <div class="bv-stat"><div class="bv-stat-label">Completed</div><div class="bv-stat-value" id="gmbDone">0 / 0</div></div>
+          <div class="bv-stat"><div class="bv-stat-label">Priority remaining</div><div class="bv-stat-value" id="gmbLeft">0</div></div>
+        </div>
+        <div style="margin-top:1rem" class="bv-progress"><i id="gmbBar" style="width:0%"></i></div>
+        <div class="bv-note">Saved automatically in this browser. Built for Bengaluru cafes, clinics, salons, real-estate consultants, coaches and agencies competing in local map packs.</div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn" id="gmbReset">Reset checklist</button><button type="button" class="bv-btn" id="gmbPrint">Print checklist</button></div>
+      </section>
+      <section class="bv-card">
+        <div class="bv-card-h"><h2>Optimisation checklist</h2><span class="bv-kicker">Tap to check off</span></div>
+        <div id="gmbGroups" class="bv-stack"></div>
+      </section>
+    </div>
+    <footer class="bv-foot">
+      <div>Privacy-first: calculations run in your browser &middot; Made for Bengaluru by <a href="https://bangalores.in/">Bangalore Vibe</a></div>
+      <div style="margin-top:.4rem">Explore: <a href="/bangalore-digital-marketing-cost-calculator/">Digital Marketing Cost</a> &middot; <a href="/top-10-digital-marketing-agencies-in-bangalore-india/">Top Agencies</a></div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const fmtINR = n => '\u20B9' + Math.round(Number(n)||0).toLocaleString('en-IN');
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+    const groups=[
+    ['1. Foundational setup',[
+      ['Claim and verify your Google Business Profile','Use the exact Bengaluru pin; verify via video or postcard'],
+      ['Use your real shop name (no keyword stuffing)','e.g. "Filter Coffee House - Indiranagar", not "Best Coffee Bengaluru"'],
+      ['Set the correct primary + secondary categories','Categories drive which local searches you appear in'],
+      ['Add complete address with landmark','Include area, pin code and a landmark locals recognise'],
+      ['Add local phone number and website / UPI link','Link to your <a href="/branded-upi-qr-generator/">branded QR</a> or booking page'],
+      ['Set accurate Bengaluru business hours','Update festive/holiday hours and late-night hours']
+    ]],
+    ['2. Photos &amp; media',[
+      ['Upload a clean logo and storefront cover photo','Cover photo should show your actual Bengaluru facade'],
+      ['Add 10+ real interior, product and team photos','Geo-tagged, well-lit photos improve map-pack clicks'],
+      ['Add a short 20-30 second walkthrough video','Show the neighbourhood, parking and ambience'],
+      ['Update photos every month','Fresh media signals an active business']
+    ]],
+    ['3. Reviews &amp; Q&amp;A',[
+      ['Ask happy customers for a Google review','Share your review link via QR on the counter/bill'],
+      ['Reply to every review within 48 hours','Thank regulars; respond calmly to complaints'],
+      ['Seed 5-8 common Q&amp;As','Parking, UPI, parking valet, delivery areas, best time to visit'],
+      ['Use real local keywords in replies','Mention Indiranagar, HSR Layout, Whitefield naturally']
+    ]],
+    ['4. Local content &amp; posts',[
+      ['Publish a weekly Google Post','Offers, new menu items, monsoon specials, events'],
+      ['Add products or services with INR pricing','Prices help Bengaluru buyers shortlist you'],
+      ['Link posts to a page on your website','Drive map traffic to your blog/booking page'],
+      ['Add attributes (UPI, Wi-Fi, wheelchair, outdoor seating)','Attributes appear as filters in Google Maps']
+    ]],
+    ['5. Tracking &amp; continuous improvement',[
+      ['Check Insights monthly: calls, directions, website clicks','Directions matter most for Bengaluru footfall'],
+      ['Track "near me" and neighbourhood keyword rankings','Compare against 3 local competitors'],
+      ['Keep NAP identical across website, Justdial and social','Name, Address, Phone consistency builds trust'],
+      ['Add local business FAQ schema to your site','Use the <a href="/faq-schema-generator/">FAQ Schema Generator</a>']
+    ]]
+  ];
+  const KEY='bv_gmb_checklist_v1';
+  let state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  function render(){
+    let total=0,done=0;
+    $('#gmbGroups').innerHTML=groups.map((g,gi)=>{
+      const items=g[1].map((it,ii)=>{
+        const id=gi+'-'+ii, on=!!state[id]; total++; if(on) done++;
+        return `<label class="bv-check ${on?'is-done':''}"><input type="checkbox" data-id="${id}" ${on?'checked':''}><span><strong>${it[0]}</strong><br><span class="bv-muted">${it[1]}</span></span></label>`;
+      }).join('');
+      const gDone=g[1].filter((_,ii)=>state[gi+'-'+ii]).length;
+      return `<div><div class="bv-card-h" style="margin-bottom:.75rem;padding-bottom:.6rem"><h2 style="font-size:.98rem">${g[0]}</h2><span class="bv-kicker">${gDone}/${g[1].length}</span></div><div class="bv-stack" style="gap:.5rem">${items}</div></div>`;
+    }).join('');
+    const pct=total?Math.round(done/total*100):0;
+    $('#gmbPct').textContent=pct+'% complete'; $('#gmbDone').textContent=done+' / '+total; $('#gmbLeft').textContent=total-done;
+    $('#gmbBar').style.width=pct+'%';
+    $$('#gmbGroups input[type=checkbox]').forEach(cb=>cb.addEventListener('change',()=>{ state[cb.dataset.id]=cb.checked; save(); render(); }));
+  }
+  $('#gmbReset').addEventListener('click',()=>{ state={}; save(); render(); });
+  $('#gmbPrint').addEventListener('click',()=>window.print());
+  render();
+})();
+</script>
